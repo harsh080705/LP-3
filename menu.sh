@@ -2,16 +2,24 @@
 
 BASE_URL="https://raw.githubusercontent.com/harsh080705/LP-3/main"
 
+has_tty() {
+    { : </dev/tty && : >/dev/tty; } 2>/dev/null
+}
+
 read_input() {
     local prompt="$1"
     local __var="$2"
     local __val=""
-    if [ -r /dev/tty ] && [ -w /dev/tty ]; then
+    if has_tty; then
         printf "%s" "$prompt" >/dev/tty
-        IFS= read -r __val </dev/tty || __val=""
+        if ! IFS= read -r __val </dev/tty; then
+            exit 0
+        fi
     else
         printf "%s" "$prompt"
-        IFS= read -r __val || __val=""
+        if ! IFS= read -r __val; then
+            exit 0
+        fi
     fi
     printf -v "$__var" '%s' "$__val"
 }
@@ -77,7 +85,7 @@ show_and_maybe_run() {
                     fi
                 fi
                 echo ""
-                if [ -r /dev/tty ]; then
+                if has_tty; then
                     $cmd </dev/tty
                 else
                     $cmd
