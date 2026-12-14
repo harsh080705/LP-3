@@ -4,7 +4,7 @@ Ready-to-run Python and Solidity implementations for the **LP-III Practical Exam
 
 ## One-Command Interactive Menu (Recommended for Exam)
 
-Run this single `curl` command on your Ubuntu terminal to choose a category (`DAA`, `ML`, `BT`, or `All`), select a program number, view the full copy-pasteable code, save the file locally, and optionally run it right away:
+Run this single `curl` command on your Ubuntu terminal to choose a category (`DAA`, `ML`, `BT`, or `All`), select a program number, print the full copy-pasteable code (and save the file locally), and get the single execution command plus `Notes/Input`:
 
 ```bash
 curl -sL https://raw.githubusercontent.com/harsh080705/LP-3/main/menu.sh | bash

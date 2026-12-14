@@ -46,11 +46,7 @@ show_and_maybe_run() {
 
     case "$file" in
         *.py)
-            if [ -x ".venv/bin/python3" ]; then
-                cmd=".venv/bin/python3 $file"
-            else
-                cmd="python3 $file"
-            fi
+            cmd="python3 $file"
             ;;
         *.sol)
             cmd="Open https://remix.ethereum.org and paste $file (Solidity ^0.8.0)"
@@ -65,50 +61,7 @@ show_and_maybe_run() {
         echo "Notes/Input   : $hint"
     fi
     echo ""
-
-    if [[ "$file" == *.py ]]; then
-        local action=""
-        read_input "Action — [y] Run now, [b] Back to menu, [q] Quit [q]: " action
-        case "$action" in
-            y|Y)
-                if [[ "$file" == 05_ml_* || "$file" == 06_ml_* || "$file" == 07_ml_* || "$file" == 08_ml_* ]]; then
-                    local pybin="python3"
-                    [ -x ".venv/bin/python3" ] && pybin=".venv/bin/python3"
-                    if ! "$pybin" -c "import numpy, pandas, matplotlib, sklearn" 2>/dev/null; then
-                        local inst=""
-                        read_input "Missing ML packages (numpy/pandas/matplotlib/sklearn). Install via setup_ubuntu.sh now? [Y/n]: " inst
-                        if [[ ! "$inst" =~ ^[nN]$ ]]; then
-                            curl -fsSL "$BASE_URL/setup_ubuntu.sh" -o setup_ubuntu.sh
-                            bash setup_ubuntu.sh
-                            [ -x ".venv/bin/python3" ] && cmd=".venv/bin/python3 $file"
-                        fi
-                    fi
-                fi
-                echo ""
-                if has_tty; then
-                    $cmd </dev/tty
-                else
-                    $cmd
-                fi
-                echo ""
-                read_input "Press Enter to return to menu (or q to quit): " action
-                [[ "$action" == "q" || "$action" == "Q" ]] && exit 0
-                ;;
-            b|B)
-                return 0
-                ;;
-            *)
-                exit 0
-                ;;
-        esac
-    else
-        local action=""
-        read_input "Action — [b] Back to menu, [q] Quit [q]: " action
-        case "$action" in
-            b|B) return 0 ;;
-            *) exit 0 ;;
-        esac
-    fi
+    exit 0
 }
 
 menu_daa() {
