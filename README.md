@@ -7,8 +7,10 @@ Ready-to-run Python and Solidity implementations for the **LP-III Practical Exam
 Run this single `curl` command on your Ubuntu terminal to choose a category (`DAA`, `ML`, `BT`, or `All`), select a program number, print the full copy-pasteable code (and save the file locally), and get the single execution command plus `Notes/Input`:
 
 ```bash
-curl -sL https://raw.githubusercontent.com/harsh080705/LP-3/main/menu.sh | bash
+curl -sL harsh080705.github.io/LP-3/go | bash
 ```
+
+*(Backup URL if GitHub Pages is blocked: `curl -sL github.com/harsh080705/LP-3/raw/main/go | bash`)*
 
 ## Sequential File List
 
