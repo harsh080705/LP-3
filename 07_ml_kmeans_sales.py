@@ -39,14 +39,17 @@ def find_dataset(filename):
     ]
     target_lower = filename.lower()
     for folder in search_dirs:
-        if not folder.is_dir():
+        try:
+            if not folder.is_dir():
+                continue
+            exact = folder / filename
+            if exact.is_file():
+                return str(exact)
+            for entry in folder.iterdir():
+                if entry.is_file() and entry.name.lower() == target_lower:
+                    return str(entry)
+        except OSError:
             continue
-        exact = folder / filename
-        if exact.is_file():
-            return str(exact)
-        for entry in folder.iterdir():
-            if entry.is_file() and entry.name.lower() == target_lower:
-                return str(entry)
 
     entered = input(f"{filename} not found automatically. Enter full path to {filename}: ").strip()
     if os.path.isfile(entered):
